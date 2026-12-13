@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "author": "Rawane Ben Ismail",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-esp32-devkit-v1", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-pushbutton", "id": "btn", "top": -110, "left": -230, "attrs": { "color": "green", "label": "Doorbell" } },
+    { "type": "wokwi-led", "id": "led", "top": -20, "left": -250, "attrs": { "color": "red", "label": "House light" } },
+    { "type": "wokwi-resistor", "id": "r1", "top": 60, "left": -190, "attrs": { "value": "330" } },
+    { "type": "wokwi-servo", "id": "servo", "top": 220, "left": -280, "attrs": {} },
+    { "type": "wokwi-hc-sr04", "id": "sonar", "top": -170, "left": 110, "attrs": { "distance": "120" } },
+    { "type": "wokwi-lcd2004", "id": "lcd", "top": 10, "left": 230, "attrs": { "pins": "i2c" } },
+    { "type": "wokwi-buzzer", "id": "bz", "top": 230, "left": 170, "attrs": { "volume": "0.1" } }
+  ],
+  "connections": [
+    [ "esp:TX0", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX0", "$serialMonitor:TX", "", [] ],
+
+    [ "btn:1.l", "esp:D27", "green", [] ],
+    [ "btn:2.l", "esp:GND.2", "black", [] ],
+
+    [ "esp:D26", "r1:1", "orange", [] ],
+    [ "r1:2", "led:A", "orange", [] ],
+    [ "led:C", "esp:GND.2", "black", [] ],
+
+    [ "servo:PWM", "esp:D13", "orange", [] ],
+    [ "servo:V+", "esp:VIN", "red", [] ],
+    [ "servo:GND", "esp:GND.2", "black", [] ],
+
+    [ "sonar:VCC", "esp:VIN", "red", [] ],
+    [ "sonar:TRIG", "esp:D5", "purple", [] ],
+    [ "sonar:ECHO", "esp:D18", "blue", [] ],
+    [ "sonar:GND", "esp:GND.1", "black", [] ],
+
+    [ "lcd:VCC", "esp:VIN", "red", [] ],
+    [ "lcd:GND", "esp:GND.1", "black", [] ],
+    [ "lcd:SDA", "esp:D21", "green", [] ],
+    [ "lcd:SCL", "esp:D22", "yellow", [] ],
+
+    [ "bz:2", "esp:D25", "magenta", [] ],
+    [ "bz:1", "esp:GND.1", "black", [] ]
+  ],
+  "dependencies": {}
+}
